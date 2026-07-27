@@ -1,0 +1,1414 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Presscomps Engineering — Precision Fabrication &amp; Structural Manufacturing</title>
+<meta content="Presscomps Engineering — prototype sheet metal, heavy fabrication, casting, forging, aluminum casting, 3D laser cutting, CNC machining, and structural automotive fabrication. Official partner of Tux Mobility." name="description">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+<style>
+/* ============================================
+   PRESSCOMPS ENGINEERING — DESIGN TOKENS
+   Palette drawn from the foundry floor: graphite,
+   cast aluminum, and the molten-orange glow of
+   metal at pour temperature.
+   ============================================ */
+
+:root {
+  --bg: #0a0a0b;
+  --surface: rgba(19, 19, 21, 0.85);
+  --surface-2: rgba(27, 27, 30, 0.9);
+  --border: rgba(42, 42, 46, 0.6);
+  --text: #f2f1ed;
+  --text-muted: #8d8d93;
+  --molten: #e8622c;
+  --molten-glow: #ff8c4a;
+  --steel: #b8bcc4;
+
+  --font-display: "Archivo", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --container: 1180px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+ol, ul { list-style: none; }
+img { max-width: 100%; display: block; }
+
+.placeholder-tag {
+  color: var(--molten-glow);
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  opacity: 0.85;
+  font-style: normal;
+}
+
+/* ============ HERO BLUEPRINT DETAILS ============ */
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 56px 56px;
+  opacity: 0.2;
+  mask-image: radial-gradient(ellipse at center, black 0%, transparent 72%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 0%, transparent 72%);
+  z-index: 1;
+}
+.hero-corner {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border: 1.5px solid var(--steel);
+  opacity: 0.3;
+  z-index: 2;
+}
+.hero-corner.tl { top: 28px; left: 28px; border-right: none; border-bottom: none; }
+.hero-corner.tr { top: 28px; right: 28px; border-left: none; border-bottom: none; }
+.hero-corner.bl { bottom: 28px; left: 28px; border-right: none; border-top: none; }
+.hero-corner.br { bottom: 28px; right: 28px; border-left: none; border-top: none; }
+
+/* ============ ENTRANCE ANIMATIONS ============ */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: revealUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes revealUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============ SPARK PARTICLES ============ */
+.sparks {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+.spark {
+  position: absolute;
+  bottom: -10px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--molten-glow);
+  box-shadow: 0 0 6px 1px rgba(255, 140, 74, 0.7);
+  animation: rise var(--dur, 8s) ease-in var(--delay, 0s) infinite;
+  opacity: 0;
+}
+@keyframes rise {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  8% { opacity: 1; }
+  60% { opacity: 0.6; }
+  100% { transform: translateY(-70vh) translateX(20px); opacity: 0; }
+}
+
+/* ============ NAV LINK UNDERLINE ============ */
+.nav-links a {
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: -4px;
+  width: 0;
+  height: 1px;
+  background: var(--molten);
+  transition: width 0.25s ease;
+}
+.nav-links a:hover::after { width: 100%; }
+
+/* ============ CARD HOVER ============ */
+.readout-card {
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+.readout-card:hover {
+  background: var(--surface-2);
+  transform: translateY(-3px);
+  backdrop-filter: blur(8px);
+}
+.readout-card:hover .readout-value {
+  color: var(--molten);
+}
+
+.process-step {
+  transition: padding-left 0.3s ease;
+}
+.process-step:hover {
+  padding-left: 12px;
+}
+.process-step:hover .step-index {
+  color: var(--molten-glow);
+}
+
+/* ============ HERO TITLE ACCENT SHIMMER ============ */
+.hero-title-accent {
+  background-size: 200% 100%;
+  animation: shimmer 6s ease-in-out infinite;
+}
+@keyframes shimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* ============ BUTTON GLOW ============ */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary:hover {
+  box-shadow: 0 0 22px rgba(232, 98, 44, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spark { animation: none; opacity: 0; }
+  .reveal-up { animation: none; opacity: 1; transform: none; }
+  .hero-title-accent { animation: none; }
+}
+
+/* ============ NAV ============ */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(10, 10, 11, 0.4);
+  backdrop-filter: blur(20px) saturate(1.8);
+  -webkit-backdrop-filter: blur(20px) saturate(1.8);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.nav-logo {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: 0.02em;
+}
+
+.logo-text {
+  display: inline-block;
+  background: linear-gradient(100deg,
+    #7d818a 0%, #e8eaee 16%, #b8bcc4 30%,
+    #f5f6f8 44%, #9a9ea6 58%, #cfd2d8 76%, #8b8f97 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  clip-path: inset(0 100% 0 0);
+  animation:
+    logoReveal 1s cubic-bezier(0.2, 0.8, 0.25, 1) 0.3s forwards,
+    metalShine 5s ease-in-out 1.5s infinite;
+}
+.logo-text .dot {
+  background: none;
+  -webkit-text-fill-color: var(--molten);
+  color: var(--molten);
+}
+@keyframes logoReveal {
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes metalShine {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.logo-laser {
+  position: absolute;
+  top: -2px; left: 0;
+  width: 2px;
+  height: calc(100% + 4px);
+  background: linear-gradient(var(--molten-glow), var(--molten));
+  box-shadow: 0 0 8px 2px rgba(255, 140, 74, 0.85);
+  opacity: 0;
+  animation: logoLaserSweep 1s cubic-bezier(0.2, 0.8, 0.25, 1) 0.3s forwards;
+}
+@keyframes logoLaserSweep {
+  0% { left: 0; opacity: 1; }
+  90% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+
+.logo-flash {
+  position: absolute;
+  right: -3px; top: 50%;
+  width: 8px; height: 8px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: var(--molten-glow);
+  box-shadow: 0 0 12px 4px rgba(255, 140, 74, 0.85);
+  opacity: 0;
+  animation: logoFlash 0.4s ease-out 1.2s forwards;
+}
+@keyframes logoFlash {
+  0% { opacity: 0; transform: scale(0.4); }
+  45% { opacity: 1; transform: scale(1.3); }
+  100% { opacity: 0; transform: scale(1.9); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-text { animation: none; clip-path: inset(0 0 0 0); background-position: 0% 50%; }
+  .logo-laser, .logo-flash { display: none; }
+}
+
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  flex: 1;
+  justify-content: center;
+}
+.nav-links a {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  transition: color 0.2s ease;
+}
+.nav-links a:hover { color: var(--text); }
+
+.nav-cta {
+  font-size: 0.88rem;
+  font-weight: 500;
+  padding: 9px 18px;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  transition: border-color 0.2s ease, background 0.2s ease;
+  white-space: nowrap;
+}
+.nav-cta:hover {
+  border-color: var(--molten);
+  background: rgba(232, 98, 44, 0.08);
+}
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+}
+.nav-toggle span {
+  width: 20px; height: 2px;
+  background: var(--text);
+}
+
+/* ============ HERO ============ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 140px 24px 60px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-background-shader {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-content {
+  max-width: var(--container);
+  margin: 0 auto;
+  width: 100%;
+  position: relative;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.hero-text-block {
+  position: relative;
+}
+
+.hero-visual-block {
+  position: relative;
+  height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-visual-block threejs-scene {
+  width: 100%;
+  height: 100%;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--molten);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.eyebrow::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.hero .eyebrow::after { max-width: 120px; }
+
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.4rem, 5.5vw, 4.6rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  max-width: 900px;
+  position: relative;
+  text-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+
+.stamp-ring {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 90px;
+  height: 90px;
+  border: 2px solid var(--molten);
+  border-radius: 50%;
+  transform: translateY(-50%) scale(0);
+  opacity: 0;
+  animation: ringSlam 0.7s cubic-bezier(0.2, 0.7, 0.3, 1) 0.15s forwards;
+  pointer-events: none;
+}
+@keyframes ringSlam {
+  0% { transform: translateY(-50%) scale(0); opacity: 0; }
+  35% { transform: translateY(-50%) scale(1); opacity: 0.8; }
+  100% { transform: translateY(-50%) scale(5); opacity: 0; }
+}
+@keyframes stampIn {
+  0% { transform: scale(1.5); opacity: 0; filter: blur(6px); }
+  55% { transform: scale(0.98); opacity: 1; filter: blur(0); }
+  75% { transform: scale(1.01); }
+  100% { transform: scale(1); opacity: 1; filter: blur(0); }
+}
+.hero-title.reveal-up {
+  animation: stampIn 0.7s cubic-bezier(0.2, 0.8, 0.25, 1) forwards;
+  animation-delay: var(--delay, 0s);
+  transform-origin: left center;
+}
+
+.hero-title-accent {
+  background: linear-gradient(90deg, var(--molten-glow), var(--steel));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-sub {
+  margin-top: 28px;
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  max-width: 560px;
+  line-height: 1.6;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.hero-actions {
+  margin-top: 40px;
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-block;
+  padding: 14px 28px;
+  border-radius: 100px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+.btn-primary {
+  background: var(--molten);
+  color: #0a0a0b;
+}
+.btn-primary:hover { background: var(--molten-glow); transform: translateY(-1px); }
+.btn-ghost {
+  border: 1px solid var(--border);
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(8px);
+}
+.btn-ghost:hover { border-color: var(--steel); background: rgba(255, 255, 255, 0.1); }
+
+/* Signature pour-line element */
+.pour-wrap {
+  margin: 64px auto 0;
+  max-width: var(--container);
+  width: 100%;
+  padding: 0 24px;
+  position: relative;
+  z-index: 10;
+}
+.pour-line {
+  width: 100%;
+  height: 60px;
+  overflow: visible;
+}
+#pourPath {
+  stroke: var(--molten);
+  stroke-dasharray: 1400;
+  stroke-dashoffset: 1400;
+  animation: pour 2.4s cubic-bezier(0.65, 0, 0.35, 1) forwards 0.3s;
+  filter: drop-shadow(0 0 6px rgba(232, 98, 44, 0.5));
+}
+@keyframes pour {
+  0% { stroke-dashoffset: 1400; stroke: var(--molten-glow); }
+  70% { stroke: var(--molten); }
+  100% { stroke-dashoffset: 0; stroke: var(--steel); filter: drop-shadow(0 0 0 rgba(0,0,0,0)); }
+}
+
+.hero-stats {
+  max-width: var(--container);
+  margin: 56px auto 0;
+  width: 100%;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  border-top: 1px solid var(--border);
+  padding-top: 32px;
+  position: relative;
+  z-index: 10;
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.stat-num, .stat-unit {
+  font-family: var(--font-mono);
+  font-size: 2rem;
+  font-weight: 500;
+  color: var(--text);
+  display: inline;
+}
+.stat-unit { color: var(--steel); font-size: 1.4rem; }
+.stat-label { font-size: 0.82rem; color: var(--text-muted); margin-top: 4px; }
+
+/* ============ SECTIONS ============ */
+.section {
+  padding: 120px 24px;
+  max-width: var(--container);
+  margin: 0 auto;
+  position: relative;
+  z-index: 10;
+}
+.section-dark {
+  max-width: none;
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.section-dark > * {
+  max-width: var(--container);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.section-head {
+  max-width: 640px;
+  margin-bottom: 64px;
+}
+.section-head h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  line-height: 1.15;
+  margin-top: 12px;
+  letter-spacing: -0.01em;
+}
+
+/* ============ ABOUT ============ */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 64px;
+  align-items: start;
+}
+.about-copy p {
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1.75;
+  margin-bottom: 20px;
+}
+.about-copy strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.about-services {
+  border: 1px solid var(--border);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(10px);
+}
+.service-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.service-list li {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: var(--text);
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.service-list li:last-child { border-bottom: none; padding-bottom: 0; }
+.service-sub {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* ============ CAPABILITIES ============ */
+.readout-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+.readout-card {
+  background: var(--bg);
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.readout-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+.readout-value {
+  font-family: var(--font-mono);
+  font-size: 1.3rem;
+  color: var(--molten-glow);
+  font-weight: 500;
+}
+.readout-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+/* ============ PROCESS ============ */
+.process-list {
+  display: flex;
+  flex-direction: column;
+}
+.process-step {
+  display: flex;
+  gap: 32px;
+  align-items: baseline;
+  padding: 28px 0;
+  border-top: 1px solid var(--border);
+}
+.process-step:last-child { border-bottom: 1px solid var(--border); }
+.step-index {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  color: var(--molten);
+  width: 40px;
+  flex-shrink: 0;
+}
+.step-body h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.step-body p { color: var(--text-muted); font-size: 0.95rem; }
+
+/* ============ QUALITY ============ */
+.quality-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+.quality-block h3 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+  color: var(--steel);
+}
+.quality-block p { color: var(--text-muted); font-size: 0.92rem; line-height: 1.6; }
+
+/* ============ CONTACT ============ */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 64px;
+}
+.info-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 0;
+  border-top: 1px solid var(--border);
+}
+.info-row:last-child { border-bottom: 1px solid var(--border); }
+.info-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.contact-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.contact-form input,
+.contact-form textarea {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  resize: vertical;
+}
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--molten);
+}
+.contact-form .btn { align-self: flex-start; border: none; cursor: pointer; }
+.form-status {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  min-height: 1.2em;
+}
+.form-status-success { color: #6fcf97; }
+.form-status-error { color: var(--molten-glow); }
+
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* ============ FOOTER ============ */
+.footer {
+  padding: 40px 24px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--border);
+  position: relative;
+  z-index: 10;
+}
+
+/* ============ ACCESSIBILITY ============ */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--molten-glow);
+  outline-offset: 2px;
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 1024px) {
+  .hero-content { grid-template-columns: 1fr; gap: 0; }
+  .hero-visual-block { height: 350px; order: -1; }
+}
+
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .nav-toggle { display: flex; }
+  .readout-grid { grid-template-columns: 1fr 1fr; }
+  .about-grid { grid-template-columns: 1fr; gap: 40px; }
+  .quality-grid { grid-template-columns: 1fr; gap: 32px; }
+  .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+  .hero-stats { grid-template-columns: 1fr; gap: 20px; }
+}
+
+@media (max-width: 560px) {
+  .readout-grid { grid-template-columns: 1fr; }
+  .section { padding: 80px 20px; }
+  .hero { padding: 120px 20px 40px; }
+  .nav-cta { display: none; }
+}
+
+</style>
+</head>
+<body class="bg-black">
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+<div class="nav-inner">
+<a class="nav-logo" href="#top">
+<span class="logo-text">PRESSCOMPS<span class="dot">.</span></span>
+<span aria-hidden="true" class="logo-laser"></span>
+<span aria-hidden="true" class="logo-flash"></span>
+</a>
+<nav class="nav-links">
+<a href="#about" class="">About</a>
+<a href="#capabilities" class="">Capabilities</a>
+<a href="#process" class="">Process</a>
+<a href="#quality" class="">Quality</a>
+<a href="#contact" class="">Contact</a>
+</nav>
+<a class="nav-cta" href="#contact">Request a Quote</a>
+<button aria-label="Toggle menu" class="nav-toggle" id="navToggle">
+<span></span><span></span><span></span>
+</button>
+</div>
+</header>
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+<!-- Immersive Background Shader -->
+<div class="hero-background-shader">
+<!-- STITCH_SHADER_START:ANIMATION_2 class="" -->
+<div class="" style="display:block;width:100%;height:100%;min-height:200px;">
+<canvas id="shader-canvas-ANIMATION_2" style="display:block;width:100%;height:100%" width="1280" height="1024"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('shader-canvas-ANIMATION_2');
+
+  // Sync the WebGL drawing-buffer size with the CSS-driven layout size.
+  // This fires on initial layout and whenever the element is resized.
+  function syncSize() {
+    const w = canvas.clientWidth  || 1280;
+    const h = canvas.clientHeight || 720;
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width  = w;
+      canvas.height = h;
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(syncSize).observe(canvas);
+  }
+  syncSize();
+
+  const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+  if (!gl) return;
+  const vs = `attribute vec2 a_position;
+varying vec2 v_texCoord;
+void main() {
+  v_texCoord = a_position * 0.5 + 0.5;
+  gl_Position = vec4(a_position, 0.0, 1.0);
+}`;
+  const fs = `precision highp float;
+varying vec2 v_texCoord;
+uniform float u_time;
+uniform vec2 u_resolution;
+uniform vec2 u_mouse;
+
+// Simplex 2D noise
+vec3 permute(vec3 x) { return mod(((x*34.0)+1.0)*x, 289.0); }
+float snoise(vec2 v){
+  const vec4 C = vec4(0.211324865405187, 0.366025403784439,
+           -0.577350269189626, 0.024390243902439);
+  vec2 i  = floor(v + dot(v, C.yy) );
+  vec2 x0 = v -   i + dot(i, C.xx);
+  vec2 i1;
+  i1 = (x0.x > x0.y) ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
+  vec4 x12 = x0.xyxy + C.xxzz;
+  x12.xy -= i1;
+  i = mod(i, 289.0);
+  vec3 p = permute( permute( i.y + vec3(0.0, i1.y, 1.0 ))
+  + i.x + vec3(0.0, i1.x, 1.0 ));
+  vec3 m = max(0.5 - vec3(dot(x0,x0), dot(x12.xy,x12.xy),
+    dot(x12.zw,x12.zw)), 0.0);
+  m = m*m ;
+  m = m*m ;
+  vec3 x = 2.0 * fract(p * C.www) - 1.0;
+  vec3 h = abs(x) - 0.5;
+  vec3 a0 = x - floor(x + 0.5);
+  vec3 g = a0 * vec3(x0.x,x12.x,x12.z) + h * vec3(x0.y,x12.y,x12.w);
+  return 130.0 * dot(m, g);
+}
+
+void main() {
+    vec2 uv = v_texCoord;
+    vec2 mouse = u_mouse / u_resolution;
+    
+    // Create a flowing fluid effect
+    float n = snoise(uv * 3.0 + u_time * 0.2);
+    n += 0.5 * snoise(uv * 6.0 - u_time * 0.3);
+    
+    // Interaction with mouse
+    float dist = distance(uv, mouse);
+    float glow = 1.0 - smoothstep(0.0, 0.4, dist);
+    
+    // Molten metal colors: Dark graphite, Molten Orange, Steel
+    vec3 graphite = vec3(0.04, 0.04, 0.05);
+    vec3 molten = vec3(0.91, 0.38, 0.17); // #e8622c
+    vec3 steel = vec3(0.72, 0.74, 0.77);  // #b8bcc4
+    
+    // Blend based on noise
+    vec3 color = mix(graphite, steel * 0.2, n * 0.5 + 0.5);
+    color = mix(color, molten, pow(max(0.0, n), 3.0) * 0.6);
+    
+    // Add mouse glow (molten orange)
+    color += molten * glow * 0.4;
+    
+    // Vignette
+    float vignette = 1.0 - length(uv - 0.5) * 0.8;
+    color *= vignette;
+    
+    gl_FragColor = vec4(color, 1.0);
+}
+`;
+  function cs(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, cs(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, cs(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const pos = gl.getAttribLocation(prog, 'a_position');
+  gl.enableVertexAttribArray(pos);
+  gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+  const uTime = gl.getUniformLocation(prog, 'u_time');
+  const uRes = gl.getUniformLocation(prog, 'u_resolution');
+  const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+
+  // u_mouse is in pixel coordinates matching u_resolution (ShaderToy convention).
+  // Shaders that need normalized coords should use: u_mouse / u_resolution.
+  let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
+  window.addEventListener('mousemove', (event) => {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width && rect.height) {
+      const nx = (event.clientX - rect.left) / rect.width;
+      const ny = 1.0 - (event.clientY - rect.top) / rect.height;
+      mouse.x = nx * canvas.width;
+      mouse.y = ny * canvas.height;
+    }
+  });
+
+  function render(t) {
+    if (typeof ResizeObserver === 'undefined') syncSize();
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    if (uTime) gl.uniform1f(uTime, t * 0.001);
+    if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+    if (uMouse) gl.uniform2f(uMouse, mouse.x, mouse.y);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(render);
+  }
+  render(0);
+})();
+</script>
+</div>
+<!-- STITCH_SHADER_END:ANIMATION_2 -->
+</div>
+<div aria-hidden="true" class="hero-grid"></div>
+<div aria-hidden="true" class="hero-corner tl"></div>
+<div aria-hidden="true" class="hero-corner tr"></div>
+<div aria-hidden="true" class="hero-corner bl"></div>
+<div aria-hidden="true" class="hero-corner br"></div>
+<div aria-hidden="true" class="sparks">
+<span class="spark" style="left:8%; --dur:7s; --delay:0s;"></span>
+<span class="spark" style="left:22%; --dur:9s; --delay:1.5s;"></span>
+<span class="spark" style="left:38%; --dur:6.5s; --delay:0.8s;"></span>
+<span class="spark" style="left:55%; --dur:8s; --delay:2.2s;"></span>
+<span class="spark" style="left:68%; --dur:7.5s; --delay:0.4s;"></span>
+<span class="spark" style="left:80%; --dur:9.5s; --delay:1.9s;"></span>
+<span class="spark" style="left:92%; --dur:6.8s; --delay:1.1s;"></span>
+</div>
+<div class="hero-content">
+<div class="hero-text-block">
+<p class="eyebrow reveal-up" style="--delay: 0s;">Precision Fabrication &amp; Structural Manufacturing</p>
+<h1 class="hero-title reveal-up" style="--delay: 0.1s;">
+<span aria-hidden="true" class="stamp-ring"></span>Molten metal,<br>
+<span class="hero-title-accent">held to tolerance.</span>
+</h1>
+<p class="hero-sub reveal-up" style="--delay: 0.2s;">
+        Presscomps Engineering designs, cuts, machines, and builds structural components
+        for industries that can't afford variance — running on precision machinery
+        imported from Germany and France.
+      </p>
+<div class="hero-actions reveal-up" style="--delay: 0.3s">
+<a class="btn btn-primary" href="#capabilities">View Capabilities</a>
+<a class="btn btn-ghost" href="#contact">Talk to Us</a>
+</div>
+</div>
+<!-- 3D Scene Visual -->
+
+</div>
+<!-- Signature element: pour line — molten to solid -->
+<div aria-hidden="true" class="pour-wrap">
+<svg class="pour-line" preserveAspectRatio="none" viewBox="0 0 1200 120">
+<path d="M0,60 C 200,60 250,20 400,60 C 550,100 650,20 800,60 C 950,100 1000,60 1200,60" fill="none" id="pourPath" stroke-width="2"></path>
+</svg>
+</div>
+<div class="hero-stats">
+<div class="stat">
+<span class="stat-num" data-count="15">15</span><span class="stat-unit">+ yrs</span>
+<span class="stat-label">Years in operation</span>
+</div>
+<div class="stat">
+<span class="stat-num" data-count="4000">4000</span><span class="stat-unit">T</span>
+<span class="stat-label">Max tonnage</span>
+</div>
+<div class="stat">
+<span class="stat-num" data-count="99">99</span><span class="stat-unit">.75%</span>
+<span class="stat-label">On-time delivery</span>
+</div>
+</div>
+</section>
+<!-- ============ ABOUT ============ -->
+<section class="section" id="about">
+<div class="section-head">
+<p class="eyebrow">About</p>
+<h2 class="">From Proto D to Presscomps.</h2>
+</div>
+<div class="about-grid">
+<div class="about-copy" style="opacity: 1; transform: translateY(0px); transition: opacity 0.6s, transform 0.6s;">
+<p class="">
+        Presscomps Engineering began operations in 2010–11 under the name
+        <strong>Proto D</strong>. In 2016, the company was rebranded as
+        <strong>Presscomps</strong>, marking a shift toward the precision
+        fabrication and structural manufacturing work it's known for today.
+      </p>
+<p class="">
+        Presscomps is an official partner of <strong>Tux Mobility</strong>,
+        building the structural frame and body of their vehicles in-house —
+        from design through to finished assembly.
+      </p>
+<p class="">
+        The shop runs on precision machinery imported from
+        <strong>Germany and France</strong>, and has produced structural
+        parts including car doors, roof panels, and boot assemblies for
+        major automotive clients including <strong>Tata</strong> and
+        <strong>Mahindra</strong>.
+      </p>
+</div>
+<div class="about-services" style="opacity: 1; transform: translateY(0px); transition: opacity 0.6s 0.08s, transform 0.6s 0.08s;">
+<span class="readout-label">What we do</span>
+<ul class="service-list">
+<li class="">3D Laser Cutting <span class="service-sub">on 2D plane</span></li>
+<li class="">3D Design</li>
+<li class="">3D Modeling</li>
+<li class="">CNC Machining</li>
+<li class="">Prototype Sheet Metal</li>
+<li class="">Heavy Fabrication</li>
+<li class="">Casting <span class="service-sub">incl. aluminum casting</span></li>
+<li class="">Forging</li>
+<li class="">Structural Parts <span class="service-sub">doors, roofs, boot assemblies</span></li>
+<li class="">In-house Frame &amp; Body Build <span class="service-sub">for Tux Mobility</span></li>
+</ul>
+</div>
+</div>
+</section>
+<!-- ============ CAPABILITIES ============ -->
+<section class="section" id="capabilities">
+<div class="section-head">
+<p class="eyebrow">Capabilities</p>
+<h2 class="">What we build, and how we build it.</h2>
+</div>
+<div class="readout-grid">
+<div class="readout-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.6s 0.16s, transform 0.6s 0.16s;">
+<span class="readout-label">Laser Cutting</span>
+<span class="readout-value">3D on 2D Plane</span>
+<p class="readout-desc">Precision 3D laser cutting executed on a 2D plane for complex structural geometry.</p>
+</div>
+<div class="readout-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.6s 0.24s, transform 0.6s 0.24s;">
+<span class="readout-label">Design &amp; Modeling</span>
+<span class="readout-value">3D Design · 3D Modeling</span>
+<p class="readout-desc">Full design and modeling capability from concept through production-ready CAD.</p>
+</div>
+<div class="readout-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.6s 0.32s, transform 0.6s 0.32s;">
+<span class="readout-label">Machining</span>
+<span class="readout-value">CNC</span>
+<p class="readout-desc">CNC machining for structural and precision components, run on imported German and French machinery.</p>
+</div>
+<div class="readout-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.6s 0.4s, transform 0.6s 0.4s;">
+<span class="readout-label">Structural Parts</span>
+<span class="readout-value">Doors · Roofs · Boot Assemblies</span>
+<p class="readout-desc">Structural automotive components built to spec for OEM and mobility partners.</p>
+</div>
+<div class="readout-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.6s, transform 0.6s;">
+<span class="readout-label">Frame &amp; Body Build</span>
+<span class="readout-value">In-house — Tux Mobility</span>
+<p class="readout-desc">Official partner building the complete structural frame and body in-house for Tux Mobility.</p>
+</div>
+<div class="readout-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.6s 0.08s, transform 0.6s 0.08s;">
+<span class="readout-label">Machinery</span>
+<span class="readout-value">Germany · France</span>
+<p class="readout-desc">Precision machinery imported from Germany and France underpins every process on the floor.</p>
+</div>
+<div class="readout-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.6s 0.16s, transform 0.6s 0.16s;">
+<span class="readout-label">Prototyping</span>
+<span class="readout-value">Sheet Metal Prototypes</span>
+<p class="readout-desc">Rapid prototype sheet metal parts for design validation before full production runs.</p>
+</div>
+<div class="readout-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.6s 0.24s, transform 0.6s 0.24s;">
+<span class="readout-label">Heavy Fabrication</span>
+<span class="readout-value">Heavy Fabrication</span>
+<p class="readout-desc">Heavy structural fabrication work for large-scale industrial and automotive components.</p>
+</div>
+<div class="readout-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.6s 0.32s, transform 0.6s 0.32s;">
+<span class="readout-label">Casting &amp; Forging</span>
+<span class="readout-value">Casting · Aluminum Casting · Forging</span>
+<p class="readout-desc">Casting and forging capability, including aluminum casting, for structural and precision parts.</p>
+</div>
+</div>
+</section>
+<!-- ============ PROCESS ============ -->
+<section class="section section-dark" id="process">
+<div class="section-head">
+<p class="eyebrow">Process</p>
+<h2 class="">From flat sheet to finished part.</h2>
+</div>
+<ol class="process-list">
+<li class="process-step" style="opacity: 1; transform: translateY(0px); transition: opacity 0.6s 0.4s, transform 0.6s 0.4s;">
+<span class="step-index">01</span>
+<div class="step-body">
+<h3 class="">Laser Cut</h3>
+<p class="">The metal sheet is laser cut to size, using 3D laser cutting executed on a 2D plane.</p>
+</div>
+</li>
+<li class="process-step" style="opacity: 1; transform: translateY(0px); transition: opacity 0.6s, transform 0.6s;">
+<span class="step-index">02</span>
+<div class="step-body">
+<h3 class="">Press</h3>
+<p class="">The cut sheet is pressed into the mould to form the part's final shape.</p>
+</div>
+</li>
+<li class="process-step" style="opacity: 1; transform: translateY(0px); transition: opacity 0.6s 0.08s, transform 0.6s 0.08s;">
+<span class="step-index">03</span>
+<div class="step-body">
+<h3 class="">Coat</h3>
+<p class="">The pressed part is coated <span class="placeholder-tag">[confirm coating type — powder coat, e-coat, plating, etc.]</span>.</p>
+</div>
+</li>
+<li class="process-step" style="opacity: 1; transform: translateY(0px); transition: opacity 0.6s 0.16s, transform 0.6s 0.16s;">
+<span class="step-index">04</span>
+<div class="step-body">
+<h3 class="">Ship</h3>
+<p class="">The finished part is packed and shipped out to the client.</p>
+</div>
+</li>
+</ol>
+</section>
+<!-- ============ QUALITY ============ -->
+<section class="section" id="quality">
+<div class="section-head">
+<p class="eyebrow">Quality</p>
+<h2 class="">Every part, checked before it leaves.</h2>
+</div>
+<div class="quality-grid">
+<div class="quality-block" style="opacity: 1; transform: translateY(0px); transition: opacity 0.6s 0.24s, transform 0.6s 0.24s;">
+<h3 class="placeholder-tag">[ISO 9001 / other certification]</h3>
+<p class="">Certifications held by Presscomps Engineering. <span class="placeholder-tag">[confirm cert numbers / validity]</span></p>
+</div>
+<div class="quality-block" style="opacity: 1; transform: translateY(0px); transition: opacity 0.6s 0.32s, transform 0.6s 0.32s;">
+<h3 class="">In-house inspection</h3>
+<p class="placeholder-tag">[Describe QC equipment / sampling process / rejection criteria]</p>
+</div>
+<div class="quality-block" style="opacity: 1; transform: translateY(0px); transition: opacity 0.6s 0.4s, transform 0.6s 0.4s;">
+<h3 class="">Industries served</h3>
+<p class="">Automotive structural components and mobility partnerships, serving clients including <strong>Tata</strong>, <strong>Mahindra</strong>, and <strong>Tux Mobility</strong>.</p>
+</div>
+</div>
+</section>
+<!-- ============ CONTACT ============ -->
+<section class="section section-dark" id="contact">
+<div class="section-head">
+<p class="eyebrow">Contact</p>
+<h2 class="">Send us your drawing. We'll tell you what's possible.</h2>
+</div>
+<div class="contact-grid">
+<div class="contact-info">
+<div class="info-row">
+<span class="info-label">Address</span>
+<span class="">Presscomps Engineering, Gate No. 675, Opp. Kia Showroom, Sonawane Vasti, Kurli Village, Pune–Nashik Highway, Pimpri Chinchwad 410501</span>
+</div>
+<div class="info-row">
+<span class="info-label">Phone</span>
+<span class="">+91 86000 05137</span>
+</div>
+<div class="info-row">
+<span class="info-label">Email</span>
+<span class="">presscomps.engg@gmail.com</span>
+</div>
+<div class="info-row">
+<span class="info-label">Hours</span>
+<span class="placeholder-tag">[Working hours]</span>
+</div>
+</div>
+<form class="contact-form" id="contactForm">
+<input aria-hidden="true" autocomplete="off" id="website" name="website" style="position:absolute; left:-9999px;" tabindex="-1" type="text">
+<label class="">
+        Name
+        <input name="name" required="" type="text">
+</label>
+<label class="">
+        Company
+        <input name="company" type="text">
+</label>
+<label class="">
+        Email
+        <input name="email" required="" type="email">
+</label>
+<label class="">
+        What do you need cast?
+        <textarea name="message" required="" rows="4"></textarea>
+</label>
+<button class="btn btn-primary" id="submitBtn" type="submit">Send Inquiry</button>
+<p aria-live="polite" class="form-status" id="formStatus" role="status"></p>
+</form>
+</div>
+</section>
+<footer class="footer">
+<p class="">© <span id="year" class="">2026</span> Presscomps Engineering. <span class="placeholder-tag">[legal name / CIN if applicable]</span></p>
+</footer>
+<script>
+// Custom Elements for WebGL and Three.js components
+class WebGLShader extends HTMLElement {
+  constructor() {
+    super();
+  }
+  connectedCallback() {
+    const src = this.getAttribute('src');
+    if (!src) return;
+
+    const canvas = document.createElement('canvas');
+    canvas.style.width = '100%';
+    canvas.style.height = '100%';
+    canvas.style.display = 'block';
+    this.appendChild(canvas);
+
+    const gl = canvas.getContext('webgl');
+    if (!gl) return;
+
+    const vs = `
+      attribute vec2 position;
+      varying vec2 v_texCoord;
+      void main() {
+        v_texCoord = position * 0.5 + 0.5;
+        v_texCoord.y = 1.0 - v_texCoord.y;
+        gl_Position = vec4(position, 0.0, 1.0);
+      }
+    `;
+
+    const createShader = (gl, type, source) => {
+      const shader = gl.createShader(type);
+      gl.shaderSource(shader, source);
+      gl.compileShader(shader);
+      return shader;
+    };
+
+    const program = gl.createProgram();
+    gl.attachShader(program, createShader(gl, gl.VERTEX_SHADER, vs));
+    gl.attachShader(program, createShader(gl, gl.FRAGMENT_SHADER, src));
+    gl.linkProgram(program);
+    gl.useProgram(program);
+
+    const buffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, -1,1, 1,-1, 1,1]), gl.STATIC_DRAW);
+
+    const posLoc = gl.getAttribLocation(program, 'position');
+    gl.enableVertexAttribArray(posLoc);
+    gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+    const timeLoc = gl.getUniformLocation(program, 'u_time');
+    const resLoc = gl.getUniformLocation(program, 'u_resolution');
+    const mouseLoc = gl.getUniformLocation(program, 'u_mouse');
+
+    let mouse = [0, 0];
+    window.addEventListener('mousemove', e => {
+      mouse = [e.clientX, window.innerHeight - e.clientY];
+    });
+
+    const render = (time) => {
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+        gl.viewport(0, 0, w, h);
+      }
+      gl.uniform1f(timeLoc, time * 0.001);
+      gl.uniform2f(resLoc, w, h);
+      gl.uniform2f(mouseLoc, mouse[0], mouse[1]);
+      gl.drawArrays(gl.TRIANGLES, 0, 6);
+      requestAnimationFrame(render);
+    };
+    requestAnimationFrame(render);
+  }
+}
+customElements.define('webgl-shader', WebGLShader);
+
+class ThreeJSScene extends HTMLElement {
+  constructor() {
+    super();
+  }
+  connectedCallback() {
+    const src = this.getAttribute('src');
+    if (!src) return;
+    const container = this;
+    // The src is expected to be a functional block of JS using 'container'
+    try {
+      const fn = new Function('container', 'THREE', src);
+      fn(container, THREE);
+    } catch (e) {
+      console.error('ThreeJS Scene Error:', e);
+    }
+  }
+}
+customElements.define('threejs-scene', ThreeJSScene);
+
+// Footer year
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Mobile nav toggle
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.querySelector('.nav-links');
+if (navToggle) {
+  navToggle.addEventListener('click', () => {
+    navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+  });
+}
+
+// Animated stat count-up
+const stats = document.querySelectorAll('.stat-num');
+const statObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      const target = parseInt(el.dataset.count, 10);
+      const duration = 1200;
+      const start = performance.now();
+      function tick(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        el.textContent = Math.floor(progress * target);
+        if (progress < 1) requestAnimationFrame(tick);
+        else el.textContent = target;
+      }
+      requestAnimationFrame(tick);
+      statObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+stats.forEach(el => statObserver.observe(el));
+
+// Contact form
+const API_BASE = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+  ? 'http://localhost:3001'
+  : 'https://api.presscomps.com';
+
+const contactForm = document.getElementById('contactForm');
+const formStatus = document.getElementById('formStatus');
+const submitBtn = document.getElementById('submitBtn');
+
+if (contactForm) {
+  contactForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(contactForm).entries());
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
+    formStatus.textContent = '';
+    formStatus.className = 'form-status';
+    try {
+      const res = await fetch(`${API_BASE}/api/contact`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+      const result = await res.json();
+      if (!res.ok) throw new Error(result.error || 'Something went wrong.');
+      formStatus.textContent = "Thanks — we've received your inquiry and will be in touch shortly.";
+      formStatus.classList.add('form-status-success');
+      contactForm.reset();
+    } catch (err) {
+      formStatus.textContent = err.message || 'Could not send your message. Please try again or email us directly.';
+      formStatus.classList.add('form-status-error');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Send Inquiry';
+    }
+  });
+}
+
+// Scroll-reveal for sections
+const revealTargets = document.querySelectorAll('.readout-card, .process-step, .quality-block, .about-copy, .about-services');
+revealTargets.forEach((el, i) => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(16px)';
+  el.style.transition = `opacity 0.6s ease ${(i % 6) * 0.08}s, transform 0.6s ease ${(i % 6) * 0.08}s`;
+});
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+revealTargets.forEach(el => revealObserver.observe(el));
+
+</script>
+
+
+</body></html>
